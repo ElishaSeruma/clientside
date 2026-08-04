@@ -57,8 +57,8 @@ export function RadioSelection() {
                 paidInFull: paidInFull
             };
 
-            let incomeDataArray = [];
-            incomeDataArray.JSON.parse(localStorage.getItem("incomeDataArray")) || [];
+
+            let incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
             incomeDataArray.push(incomeData);
             localStorage.setItem("incomeDataArray", JSON.stringify(incomeDataArray));
 
@@ -86,7 +86,7 @@ export function RadioSelection() {
             const expenseDate = document.getElementById("expenseDate").value;
             const essentialExpense = document.getElementById("essentialExpense").checked;
 
-            if(income.trim() === "" || Number(expense) <= 0){
+            if(expense.trim() === "" || Number(expense) <= 0){
                 alert("Please enter a valid expense amount.");
                 return;
             }
@@ -108,8 +108,8 @@ export function RadioSelection() {
                 essentialExpense: essentialExpense
             };
 
-            let expenseDataArray = [];
-            expenseDataArray.JSON.parse(localStorage.getItem("expenseDataArray")) || [];
+
+            let expenseDataArray=JSON.parse(localStorage.getItem("expenseDataArray")) || [];
             expenseDataArray.push(expenseData);
             localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
 

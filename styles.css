@@ -200,3 +200,59 @@ button {
 #budgetForm input:focus {
     border-color: #212121;
 }
+
+#showLogIncome,
+#showLogExpenses {
+    width: 320px;
+    margin: 24px auto 0;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: #f0f5ec;
+}
+
+#incomeForm,
+#expensesForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#incomeForm:empty,
+#expensesForm:empty {
+    display: none;
+}
+
+#incomeForm label,
+#expensesForm label {
+    font-weight: 500;
+    font-size: 14px;
+    color: #212121;
+}
+
+#incomeForm input[type="number"],
+#incomeForm input[type="text"],
+#incomeForm input[type="date"],
+#expensesForm input[type="number"],
+#expensesForm input[type="text"],
+#expensesForm input[type="date"] {
+    font-family: "Satoshi", sans-serif;
+    font-size: 14px;
+    color: #212121;
+    background-color: white;
+    border: 1px solid #c8cec2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    outline: none;
+}
+
+#incomeForm input:focus,
+#expensesForm input:focus {
+    border-color: #212121;
+}
+
+#incomeForm button,
+#expensesForm button {
+    display: block;
+    margin: 16px auto 0;
+}
+
