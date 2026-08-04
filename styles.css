@@ -1,0 +1,90 @@
+
+/* code refrence for importing font faces https://www.w3schools.com/css/css3_fonts.asp */
+
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("fonts/Satoshi-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("fonts/Satoshi-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("fonts/Satoshi-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* end of refrence */
+
+body { 
+    
+    font-family: "Satoshi", sans-serif;
+    letter-spacing: -0.05em;
+    margin: 0;
+    padding: 0;
+    background-color: #212121;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 32px;
+    color: #f0f5ec;
+    padding-left: 48px;
+    padding-top: 200px;
+
+}
+
+h2 {
+    text-align: center;
+    font-weight: 500;
+    font-size: 24px;
+    color: #f0f5ec;
+    padding-left: 48px;
+    padding-top: 8px;
+}
+
+p {
+    text-align: center;
+    font-weight: 400;
+    font-size: 16px;
+    color: #f0f5ec;
+    padding-left: 48px;
+    padding-top: 8px;
+    padding-right: 48px;
+}
+
+button {
+    font-weight: 400;
+    font-size: 12px;
+    color: #212121;
+    background-color: #f0f5ec;
+    border-radius: 16px;
+    padding: 12px 24px;
+    margin-left: 48px;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+#buttonContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding-left: 48px;
+    padding-top: 16px;
+}
