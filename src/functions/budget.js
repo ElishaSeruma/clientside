@@ -1,6 +1,6 @@
 const budgetForm = document.getElementById("budgetForm");
-const incomeForm = document.getElementById("showLogIncome");
-const expensesForm = document.getElementById("showLogExpenses");
+const incomeForm = document.getElementById("incomeForm");
+const expensesForm = document.getElementById("expensesForm");
 
 export function RadioSelection() {
     const radioSelection = document.querySelector('input[name="selection"]:checked');
@@ -26,17 +26,93 @@ export function RadioSelection() {
 
             
         `;
-        const incomeValue = document.getElementById("income");
-        incomeValue.addEventListener("input", function() {
-            if (incomeValue.value < 0 || incomeValue.value === isNaN(incomeValue.value) || incomeValue.value === "") {
-                alert("Income input is incorrect.");
-                incomeValue.value = "";
-            }else {
-                localStorage.setItem('income',incomeValue.value)
-            }
-        });
+        incomeForm.addEventListener("submit", function(event) {
+            event.preventDefault();
 
-        
-    }
-    
-};
+            const income = document.getElementById("income").value;
+            const incomeSource = document.getElementById("incomeSource").value;
+            const incomeDate = document.getElementById("incomeDate").value;
+            const paidInFull = document.getElementById("paidInFull").checked;
+
+            if (income.trim() === "" || Number(income) <= 0) {
+                alert("Please enter a valid income amount.");
+                return;
+            }
+
+            if (incomeSource.trim() === "") {
+                alert("Please enter an income source.");
+                return;
+            }
+
+            if (incomeDate === "") {
+                alert("Please enter an income date.");
+                return;
+            }
+
+            // If all validations pass, you can proceed with form submission or further processing
+            const incomeData = {
+                income: Number(income),
+                incomeSource: incomeSource,
+                incomeDate: new Date(incomeDate),
+                paidInFull: paidInFull
+            };
+
+            let incomeDataArray = [];
+            incomeDataArray.JSON.parse(localStorage.getItem("incomeDataArray")) || [];
+            incomeDataArray.push(incomeData);
+            localStorage.setItem("incomeDataArray", JSON.stringify(incomeDataArray));
+
+
+            console.log("Income data submitted:", incomeData);
+        });
+    }else{
+        expensesForm.innerHTML = `
+            <label for="expense">Enter your expense:</label>
+            <input type="number" id="expense" name="expense" required>
+            <label for="expenseType">Enter the type of your expense:</label>
+            <input type="text" id="expenseType" name="expenseType" required>
+            <label for="expenseDate">Enter the date you made this expense:</label>
+            <input type="date" id="expenseDate" name="expenseDate" required>
+            <label for="essentialExpense">Is this expense essential?</label>
+            <input type="checkbox" id="essentialExpense" name="essentialExpense">
+            <button type="submit">Submit Expense</button>
+        `;
+
+        expensesForm.addEventListener('submit',function(event){
+            event.preventDefault();
+            
+            const expense = document.getElementById("expense").value;
+            const expenseType = document.getElementById("expenseType").value;
+            const expenseDate = document.getElementById("expenseDate").value;
+            const essentialExpense = document.getElementById("essentialExpense").checked;
+
+            if(income.trim() === "" || Number(expense) <= 0){
+                alert("Please enter a valid expense amount.");
+                return;
+            }
+
+            if(expenseType.trim() === ""){
+                alert("Please enter an expense type.");
+                return;
+            }
+
+            if(expenseDate === ""){
+                alert("Please enter an expense date.");
+                return;
+            }
+
+            const expenseData = {
+                expense: Number(expense),
+                expenseType: expenseType,
+                expenseDate: new Date(expenseDate),
+                essentialExpense: essentialExpense
+            };
+
+            let expenseDataArray = [];
+            expenseDataArray.JSON.parse(localStorage.getItem("expenseDataArray")) || [];
+            expenseDataArray.push(expenseData);
+            localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
+
+            console.log("Expense data submitted:", expenseData);
+        });
+    }};
