@@ -11,7 +11,7 @@ if (page === "index") {
 
 
 // budget.html
-if (page === "budget") {
+if (page === "names") {
     const formId = document.getElementById("nameForm");
     formId.addEventListener("submit", function(event) {
         event.preventDefault(); 

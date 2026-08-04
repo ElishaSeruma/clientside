@@ -39,6 +39,38 @@ body {
     background-color: #212121;
 }
 
+nav {
+    width: 100%;
+    background-color: #f0f5ec;
+    padding: 16px 0;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #212121;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #212121;
+    color: #f0f5ec;
+}
+
 h1 {
     text-align: center;
     font-weight: 700;
