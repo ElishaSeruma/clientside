@@ -14,13 +14,33 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="budget.html">Budget</a></li>
         <li><a href="analytics.html">Analytics</a></li>
-        <li><a href="profile.html">Names</a></li>
+        <li><a href="profile.html">Profile</a></li>
     </ul>
 </nav>
 <body data-page="budget">  
-    <h1>Lets get you started</h1>
+    <h3>Lets get you started</h3>
     <p>Please provide some basic information to help us tailor your experience.</p>
- 
+
+    <div id="logSelection">
+        <form action="" id="budgetForm">
+            <label for="logType">Do you want to track income or expenditures?</label>
+            <label for="logIncome">
+                <input type="radio" id="logIncome" name="selection" value="income"> Income
+            </label>
+            <label for="logExpenses">
+                <input type="radio" id="logExpenses" name="selection" value="expenses"> Expenses
+            </label>
+        </form>
+    </div>
+
+    <div id = "showLogIncome">
+        <form id="incomeForm"></form>
+    </div>
+    
+    <div id = "showLogExpenses">
+        <form id="expensesForm"></form>
+    </div>
+
 </body>
 <script  type = "module" src="script.js"></script>
 </html>
