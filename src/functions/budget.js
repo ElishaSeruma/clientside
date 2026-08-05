@@ -64,6 +64,8 @@ export function RadioSelection() {
 
 
             console.log("Income data submitted:", incomeData);
+            window.alert("Income data submitted successfully!");
+            window.location.href = "budget.html";
         });
     }else{
         expensesForm.innerHTML = `
@@ -114,5 +116,8 @@ export function RadioSelection() {
             localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
 
             console.log("Expense data submitted:", expenseData);
+
+            window.alert("Expense data submitted successfully!");
+            window.location.href = "budget.html";
         });
     }};

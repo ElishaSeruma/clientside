@@ -1,6 +1,8 @@
 import { getStarted } from './src/functions/getStarted.js';
 import {submitName} from './src/functions/submitName.js';
 import { RadioSelection } from './src/functions/budget.js';
+import { displayProfile } from './src/functions/profiles.js';
+import { editProfile } from './src/functions/profiles.js';
 const page = document.body.dataset.page;
 
 // index.html
@@ -26,5 +28,16 @@ if (page === "budget") {
 
     budgetForm.addEventListener("change", function() {
         RadioSelection();
+    });
+}
+
+
+if (page === "profile") {
+    displayProfile();
+
+    const editButton = document.getElementById('editProfileButton');
+    editButton.addEventListener('click', function(){
+        editProfile();
+
     });
 }
