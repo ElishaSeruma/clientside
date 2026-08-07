@@ -23,6 +23,20 @@ export function displayProfile() {
 export function editProfile() {
     window.alert(`Are you sure you want to change your details:\n\nDetails: ${localStorage.getItem("firstname")} ${localStorage.getItem("lastname")}`);
 
-    const firstname = window.prompt("Enter your new first name:", localStorage.getItem('firstname'));
-    const lastname = window.prompt("Enter your new last name:", localStorage.getItem('lastname'));
+
+    const firstname = window.prompt("Enter your new first name:", localStorage.getItem("firstname"));
+    const lastname = window.prompt("Enter your new last name:", localStorage.getItem("lastname"));
+
+    localStorage.setItem("firstname",firstname);
+    localStorage.setItem("lastname",lastname);
+
+     if (firstname.trim() === "" || lastname.trim() === ""){
+        alert("Please fill in both first name and last name.");
+        firstname = window.prompt("Enter your new first name:", localStorage.getItem("firstname"));
+        lastname = window.prompt("Enter your new last name:", localStorage.getItem("lastname"));
+        return; // Stop the function if validation fails
+    }
+
+    window.location.href="profile.html";
+
 }
