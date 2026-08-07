@@ -49,16 +49,17 @@ export function RadioSelection() {
                 return;
             }
 
-            // If all validations pass, you can proceed with form submission or further processing
-            const incomeData = {
+         
+            let incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
+            const incomeCounter = incomeDataArray.length + 1;
+  const incomeData = {
+                counter: incomeCounter ,
                 income: Number(income),
                 incomeSource: incomeSource,
                 incomeDate: new Date(incomeDate),
                 paidInFull: paidInFull
             };
 
-
-            let incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
             incomeDataArray.push(incomeData);
             localStorage.setItem("incomeDataArray", JSON.stringify(incomeDataArray));
 
@@ -102,8 +103,9 @@ export function RadioSelection() {
                 alert("Please enter an expense date.");
                 return;
             }
-
+            const expenseCounter = expenseDataArray.length +1;
             const expenseData = {
+                counter: expenseCounter,
                 expense: Number(expense),
                 expenseType: expenseType,
                 expenseDate: new Date(expenseDate),
