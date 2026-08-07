@@ -52,7 +52,8 @@ export function RadioSelection() {
          
             let incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
             const incomeCounter = incomeDataArray.length + 1;
-  const incomeData = {
+
+            const incomeData = {
                 counter: incomeCounter ,
                 income: Number(income),
                 incomeSource: incomeSource,
@@ -103,17 +104,22 @@ export function RadioSelection() {
                 alert("Please enter an expense date.");
                 return;
             }
+           
+           
+
+
+            let expenseDataArray=JSON.parse(localStorage.getItem("expenseDataArray")) || [];
+
             const expenseCounter = expenseDataArray.length +1;
-            const expenseData = {
+            
+             const expenseData = {
                 counter: expenseCounter,
                 expense: Number(expense),
                 expenseType: expenseType,
                 expenseDate: new Date(expenseDate),
                 essentialExpense: essentialExpense
             };
-
-
-            let expenseDataArray=JSON.parse(localStorage.getItem("expenseDataArray")) || [];
+            
             expenseDataArray.push(expenseData);
             localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
 
