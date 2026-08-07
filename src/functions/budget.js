@@ -119,7 +119,7 @@ export function RadioSelection() {
                 expenseDate: new Date(expenseDate),
                 essentialExpense: essentialExpense
             };
-            
+
             expenseDataArray.push(expenseData);
             localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
 
@@ -131,4 +131,35 @@ export function RadioSelection() {
     }};
 
 
+export function displayTransaction(){
+
+const incomeDataArray = JSON.parse(localStorage.getItem('incomeDataArray')) || [];
+const expenseDataArray = JSON.parse(localStorage.getItem('expenseDataArray')) || [];
+const presentIncome = document.getElementById("IncomeTableDiv");
+const presentExpense = document.getElementById("ExpenseTableDiv");
+
+if (incomeDataArray.length <= -1 || expenseDataArray.length <= -1) {
+        console.log("income & expenses not Tracked");
+        return;
+}else{
+    console.log("transactions tracked");
+    presentIncome.innerHTML =`<div id=IncomeTableDiv>
+    <table>
+        <tr>
+            <th>Income</th>
+            <th>Income Source</th>
+            <th>Date Received</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>
+        </tr>
+    </table>
+    </div>`
+    }
+
+
+    
+
+}
     

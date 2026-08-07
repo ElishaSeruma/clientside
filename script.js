@@ -3,6 +3,7 @@ import {submitName} from './src/functions/submitName.js';
 import { RadioSelection } from './src/functions/budget.js';
 import { displayProfile } from './src/functions/profiles.js';
 import { editProfile } from './src/functions/profiles.js';
+import { displayTransaction } from './src/functions/budget.js'; 
 const page = document.body.dataset.page;
 
 // index.html
@@ -41,3 +42,5 @@ if (page === "profile") {
 
     });
 }
+
+displayTransaction();
