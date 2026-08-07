@@ -1,10 +1,12 @@
 import { getStarted } from './src/functions/getStarted.js';
 import {submitName} from './src/functions/submitName.js';
-import { RadioSelection } from './src/functions/budget.js';
+import { RadioSelection, displayTransaction, deleteIncome, deleteExpense } from './src/functions/budget.js';
 import { displayProfile } from './src/functions/profiles.js';
 import { editProfile } from './src/functions/profiles.js';
-import { displayTransaction } from './src/functions/budget.js'; 
+
 const page = document.body.dataset.page;
+window.deleteIncome = deleteIncome;
+window.deleteExpense = deleteExpense;
 
 // index.html
 if (page === "index") {
@@ -30,9 +32,12 @@ if (page === "budget") {
     budgetForm.addEventListener("change", function() {
         RadioSelection();
     });
+
+
+    displayTransaction();
 }
 
-
+//profile.html
 if (page === "profile") {
     displayProfile();
 
@@ -42,5 +47,3 @@ if (page === "profile") {
 
     });
 }
-
-displayTransaction();

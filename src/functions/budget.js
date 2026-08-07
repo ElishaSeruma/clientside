@@ -131,35 +131,95 @@ export function RadioSelection() {
     }};
 
 
-export function displayTransaction(){
+export function displayTransaction() {
+    const incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
+    const expenseDataArray = JSON.parse(localStorage.getItem("expenseDataArray")) || [];
 
-const incomeDataArray = JSON.parse(localStorage.getItem('incomeDataArray')) || [];
-const expenseDataArray = JSON.parse(localStorage.getItem('expenseDataArray')) || [];
-const presentIncome = document.getElementById("IncomeTableDiv");
-const presentExpense = document.getElementById("ExpenseTableDiv");
+    const presentIncome = document.getElementById("IncomeTableDiv");
+    const presentExpense = document.getElementById("ExpenseTableDiv");
 
-if (incomeDataArray.length <= -1 || expenseDataArray.length <= -1) {
-        console.log("income & expenses not Tracked");
-        return;
-}else{
-    console.log("transactions tracked");
-    presentIncome.innerHTML =`<div id=IncomeTableDiv>
-    <table>
-        <tr>
-            <th>Income</th>
-            <th>Income Source</th>
-            <th>Date Received</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td>
-        </tr>
-    </table>
-    </div>`
+    if (incomeDataArray.length === 0) {
+        presentIncome.innerHTML = "<p>Income will appear here.</p>";
+    } else {
+        presentIncome.innerHTML = `
+            <table>
+                <tr>
+                    <th>Counter</th>
+                    <th>Income</th>
+                    <th>Income Source</th>
+                    <th>Date Received</th>
+                    <th>Paid In Full</th>
+                    <th>Action</th>
+                </tr>
+
+                ${incomeDataArray.map(function(item) {
+                    return `
+                        <tr>
+                            <td>${item.counter}</td>
+                            <td>${item.income}</td>
+                            <td>${item.incomeSource}</td>
+                            <td>${new Date(item.incomeDate).toLocaleDateString()}</td>
+                            <td>${item.paidInFull ? "Yes" : "No"}</td>
+                            <td><button onclick="deleteIncome(${item.counter})">Delete</button></td>
+                        </tr>
+                    `;
+                }).join("")}
+            </table>
+        `;
     }
 
+    if (expenseDataArray.length === 0) {
+        presentExpense.innerHTML = "<p>Expenses will appear here.</p>";
+    } else {
+        presentExpense.innerHTML = `
+            <table>
+                <tr>
+                    <th>Counter</th>
+                    <th>Expense</th>
+                    <th>Expense Type</th>
+                    <th>Date Made</th>
+                    <th>Essential</th>
+                    <th>Action</th>
+                </tr>
 
-    
+                ${expenseDataArray.map(function(item) {
+                    return `
+                        <tr>
+                            <td>${item.counter}</td>
+                            <td>${item.expense}</td>
+                            <td>${item.expenseType}</td>
+                            <td>${new Date(item.expenseDate).toLocaleDateString()}</td>
+                            <td>${item.essentialExpense ? "Yes" : "No"}</td>
+                            <td><button onclick="deleteExpense(${item.counter})">Delete</button></td>
+                        </tr>
+                    `;
+                }).join("")}
+            </table>
+        `;
+    }
+}
 
+export function deleteIncome(counter) {
+    let incomeDataArray = JSON.parse(localStorage.getItem("incomeDataArray")) || [];
+
+    incomeDataArray = incomeDataArray.filter(function(item) {
+        return item.counter !== counter;
+    });
+
+    localStorage.setItem("incomeDataArray", JSON.stringify(incomeDataArray));
+
+    displayTransaction();
+}
+
+export function deleteExpense(counter) {
+    let expenseDataArray = JSON.parse(localStorage.getItem("expenseDataArray")) || [];
+
+    expenseDataArray = expenseDataArray.filter(function(item) {
+        return item.counter !== counter;
+    });
+
+    localStorage.setItem("expenseDataArray", JSON.stringify(expenseDataArray));
+
+    displayTransaction();
 }
     
