@@ -3,6 +3,7 @@ import {submitName} from './src/functions/submitName.js';
 import { RadioSelection, displayTransaction, deleteIncome, deleteExpense } from './src/functions/budget.js';
 import { displayProfile } from './src/functions/profiles.js';
 import { editProfile } from './src/functions/profiles.js';
+import { displayAnalytics } from './src/functions/analytics.js';
 
 const page = document.body.dataset.page;
 window.deleteIncome = deleteIncome;
@@ -46,4 +47,10 @@ if (page === "profile") {
         editProfile();
 
     });
+}
+
+
+//analytics
+if (page === "analytics") {
+    displayAnalytics();
 }
